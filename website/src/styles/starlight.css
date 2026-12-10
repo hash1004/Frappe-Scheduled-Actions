@@ -1,0 +1,10 @@
+:root {
+  --sl-color-accent-low: #261b08;
+  --sl-color-accent: #f59e0b;
+  --sl-color-accent-high: #fde68a;
+  --sl-color-bg: #0b0f17;
+  --sl-color-bg-nav: #0f1522;
+  --sl-color-bg-sidebar: #0f1522;
+  --sl-color-hairline-light: rgba(34, 211, 238, 0.14);
+  --sl-color-hairline: rgba(30, 41, 59, 0.9);
+}

@@ -1,0 +1,245 @@
+---
+import '../styles/global.css';
+import ClockworkTimelineCanvas from '../components/ClockworkTimelineCanvas.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const docsUrl = `${base}/docs/`;
+const shotsBase = `${base}/screenshots`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scheduled Actions — Time-Delayed Document Automation for Frappe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slateBg text-slate-200 antialiased selection:bg-amberAccent/30 selection:text-amber-200">
+    <!-- Top Dev Nav -->
+    <header class="sticky top-0 z-40 border-b border-slateLine bg-slateBg/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href={base || '/'} class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-amberAccent/15 border border-amberAccent/40 font-mono text-xs text-amberAccent font-semibold">SA</span>
+          <span class="font-display text-lg font-semibold text-white tracking-tight">Scheduled Actions</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
+          <a href="#workflow" class="hover:text-cyanAccent transition">Desk UI</a>
+          <a href="#guarantees" class="hover:text-cyanAccent transition">Guarantees</a>
+          <a href="#screenshots" class="hover:text-cyanAccent transition">Screenshots</a>
+          <a href={docsUrl} class="hover:text-cyanAccent transition">Docs</a>
+        </nav>
+        <a
+          href={docsUrl}
+          class="px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-amberAccent text-slateBg hover:bg-amber-400 transition"
+        >
+          READ DOCS →
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative pt-16 pb-24 tech-grid border-b border-slateLine">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6 hero-reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slateCard border border-slateLine font-mono text-xs text-cyanAccent">
+            FRAPPE v15 / v16 · ZERO BOILERPLATE · MIT
+          </div>
+          <h1 class="font-display text-5xl md:text-6xl font-bold text-white leading-[1.05] tracking-tight">
+            Schedule any form action for <span class="text-amberAccent">later</span>.
+          </h1>
+          <p class="text-slate-300 text-lg leading-relaxed max-w-xl">
+            Trigger a <code class="font-mono text-cyanAccent">Submit</code>, <code class="font-mono text-cyanAccent">Cancel</code>, or typed <code class="font-mono text-cyanAccent">Set Field</code> mutation at any future timestamp—directly from the Frappe Desk sidebar.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a
+              href={`${docsUrl}04-setup-and-dev/`}
+              class="px-6 py-3 rounded-lg bg-amberAccent text-slateBg font-semibold text-sm hover:bg-amber-400 transition"
+            >
+              Install via Bench
+            </a>
+            <a
+              href={`${docsUrl}03-architecture/`}
+              class="px-6 py-3 rounded-lg border border-slateLine bg-slateCard text-slate-200 font-medium text-sm hover:border-cyanAccent transition"
+            >
+              Architecture &amp; Lifecycle
+            </a>
+          </div>
+          <div class="p-4 rounded-xl bg-slateCard/90 border border-slateLine font-mono text-xs text-slate-300 space-y-1">
+            <div class="text-slate-500"># Install in your Frappe bench</div>
+            <div>$ bench get-app scheduled_actions</div>
+            <div>$ bench --site site1.local install-app scheduled_actions</div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 hero-reveal">
+          <ClockworkTimelineCanvas />
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Desk Sidebar & Field Control Demo -->
+    <section id="workflow" class="py-20 border-b border-slateLine">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent">value_control.js + schedule_menu.js</p>
+          <h2 class="font-display text-4xl font-bold text-white">Real typed controls, never raw text guesses.</h2>
+          <p class="text-slate-400 leading-relaxed">
+            Pick a field on any document and the modal renders the authentic Frappe control—Select dropdown, Link picker, Check, Color, Duration, Date, or Number—prefilled with the current value.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2" id="field-type-tabs">
+            <button data-type="select" class="ft-btn px-3 py-1.5 rounded-md font-mono text-xs bg-cyanAccent text-slateBg font-semibold">Select</button>
+            <button data-type="color" class="ft-btn px-3 py-1.5 rounded-md font-mono text-xs border border-slateLine text-slate-300 hover:border-cyanAccent">Color</button>
+            <button data-type="date" class="ft-btn px-3 py-1.5 rounded-md font-mono text-xs border border-slateLine text-slate-300 hover:border-cyanAccent">Date</button>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="slate-panel rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slateLine pb-3">
+              <span class="font-mono text-xs text-amberAccent">SCHEDULE ACTION · TASK-2026-0042</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px]">Runs as scheduling user</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-3 rounded-lg bg-slateBg border border-slateLine">
+                <div class="text-xs font-mono text-slate-500">Action Type</div>
+                <div class="text-white font-medium mt-1">Set Field</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slateBg border border-slateLine">
+                <div class="text-xs font-mono text-slate-500">Rendered Value Control</div>
+                <div id="ft-preview" class="text-cyanAccent font-mono mt-1">status → "Closed" (Select)</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-lg bg-amberAccent/10 border border-amberAccent/30 text-xs font-mono text-amber-200">
+              Only run if: doc.status == "Open" · Skip if late by: 15 min
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Guarantees -->
+    <section id="guarantees" class="py-20 border-b border-slateLine bg-slateCard/30">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-amberAccent mb-2">Production Safety</p>
+          <h2 class="font-display text-4xl font-bold text-white">Engineered for real Frappe benches.</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="slate-panel rounded-xl p-6 g-card">
+            <div class="font-mono text-xs text-cyanAccent mb-2">01 / PERMISSIONS</div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">Never Runs as Admin</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Switches session to <code class="font-mono text-slate-200">scheduled_by</code> and re-checks doctype and field permlevels right before execution.
+            </p>
+          </div>
+          <div class="slate-panel rounded-xl p-6 g-card">
+            <div class="font-mono text-xs text-cyanAccent mb-2">02 / CONCURRENCY</div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">Atomic Claim &amp; Reclaim</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Prevents overlapping scheduler ticks from double-firing and automatically flags crashed workers after 15 minutes for one-click retry.
+            </p>
+          </div>
+          <div class="slate-panel rounded-xl p-6 g-card">
+            <div class="font-mono text-xs text-cyanAccent mb-2">03 / EDIT SAFETY</div>
+            <h3 class="font-display text-xl font-semibold text-white mb-2">Edits Win Over Schedules</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Documents remain editable while pending. Any manual save or cancel automatically cancels the pending action and notifies its owner.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Screenshots -->
+    <section id="screenshots" class="py-20 border-b border-slateLine">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyanAccent mb-2">In Frappe Desk</p>
+          <h2 class="font-display text-4xl font-bold text-white">Real screenshots from the app.</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <figure class="slate-panel rounded-xl overflow-hidden">
+            <img src={`${shotsBase}/schedule-dialog.png`} alt="Schedule Action Dialog" class="w-full h-52 object-cover border-b border-slateLine" />
+            <figcaption class="p-4 text-xs text-slate-300">
+              <strong class="block text-white font-display text-sm mb-1">Typed Schedule Dialog</strong>
+              Adapts the value input to match the target field's exact Frappe fieldtype.
+            </figcaption>
+          </figure>
+          <figure class="slate-panel rounded-xl overflow-hidden">
+            <img src={`${shotsBase}/pending-heads-up.png`} alt="Pending Heads-up Banner" class="w-full h-52 object-cover border-b border-slateLine" />
+            <figcaption class="p-4 text-xs text-slate-300">
+              <strong class="block text-white font-display text-sm mb-1">Non-Blocking Heads-Up</strong>
+              Alerts editors on the form without locking the document.
+            </figcaption>
+          </figure>
+          <figure class="slate-panel rounded-xl overflow-hidden">
+            <img src={`${shotsBase}/scheduled-action-list.png`} alt="Scheduled Action List View" class="w-full h-52 object-cover border-b border-slateLine" />
+            <figcaption class="p-4 text-xs text-slate-300">
+              <strong class="block text-white font-display text-sm mb-1">Status &amp; Retry Queue</strong>
+              Track Pending, Overdue, Executed, Skipped, and Failed actions in one list.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-xs text-slate-500">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span>Scheduled Actions · MIT License</span>
+        <div class="flex gap-6 font-mono">
+          <a href={`${docsUrl}01-overview/`} class="hover:text-cyanAccent">Overview</a>
+          <a href={`${docsUrl}03-architecture/`} class="hover:text-cyanAccent">Architecture</a>
+          <a href={`${docsUrl}05-reference/`} class="hover:text-cyanAccent">API Reference</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-reveal', {
+        y: 22,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.14,
+        ease: 'power3.out',
+      });
+
+      gsap.from('.g-card', {
+        scrollTrigger: { trigger: '#guarantees', start: 'top 82%' },
+        y: 20,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: 'power2.out',
+      });
+
+      const ftButtons = document.querySelectorAll('.ft-btn');
+      const ftPreview = document.getElementById('ft-preview');
+      const labels: Record<string, string> = {
+        select: 'status → "Closed" (Select)',
+        color: 'color → "#22D3EE" (Color Picker)',
+        date: 'exp_end_date → "2026-12-31" (Date)',
+      };
+
+      ftButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-type') || 'select';
+          ftButtons.forEach((b) => {
+            b.className = 'ft-btn px-3 py-1.5 rounded-md font-mono text-xs border border-slateLine text-slate-300 hover:border-cyanAccent';
+          });
+          btn.className = 'ft-btn px-3 py-1.5 rounded-md font-mono text-xs bg-cyanAccent text-slateBg font-semibold';
+          if (ftPreview) ftPreview.textContent = labels[t] || labels.select;
+        });
+      });
+    </script>
+  </body>
+</html>

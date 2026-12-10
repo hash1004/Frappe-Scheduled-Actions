@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0b0f17;
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.slate-panel {
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.92), rgba(11, 15, 23, 0.96));
+  border: 1px solid rgba(51, 65, 85, 0.65);
+}
