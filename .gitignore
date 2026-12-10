@@ -37,6 +37,12 @@ node_modules/
 node_modules
 jspm_packages/
 
+# Website build & synced docs
+website/dist/
+website/.astro/
+website/src/content/docs/docs/
+website/public/screenshots/
+
 # IDEs and editors
 .vscode/
 .vs/
@@ -54,3 +60,8 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Docs website build artifacts
+website/node_modules/
+website/dist/
+website/.astro/

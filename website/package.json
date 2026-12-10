@@ -1,0 +1,21 @@
+{
+  "name": "scheduled-actions-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/sync-docs.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync-docs.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.32.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "astro": "^5.3.0",
+    "gsap": "^3.12.7",
+    "tailwindcss": "^3.4.17",
+    "three": "^0.174.0"
+  }
+}

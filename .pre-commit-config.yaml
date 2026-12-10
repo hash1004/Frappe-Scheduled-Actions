@@ -39,6 +39,7 @@ repos:
         exclude: |
             (?x)^(
                 scheduled_actions/public/dist/.*|
+                website/.*|
                 .*node_modules.*|
                 .*boilerplate.*|
                 scheduled_actions/templates/includes/.*|
@@ -56,6 +57,7 @@ repos:
         exclude: |
             (?x)^(
                 scheduled_actions/public/dist/.*|
+                website/.*|
                 cypress/.*|
                 .*node_modules.*|
                 .*boilerplate.*|

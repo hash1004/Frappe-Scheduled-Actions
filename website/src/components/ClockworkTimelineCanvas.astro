@@ -1,0 +1,117 @@
+<div id="clockwork-stage" class="relative w-full h-[420px] md:h-[500px] rounded-2xl overflow-hidden border border-slateLine bg-slateCard/80">
+  <canvas id="clockwork-canvas" class="w-full h-full block"></canvas>
+  <div class="pointer-events-none absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-md bg-slateBg/85 border border-slateLine text-[11px] font-mono text-cyanAccent">
+    <span class="w-2 h-2 rounded-full bg-amberAccent animate-pulse"></span>
+    CRON TICK · ATOMIC CLAIM · RQ SHORT QUEUE
+  </div>
+  <div class="pointer-events-none absolute bottom-4 right-4 px-3 py-1 rounded-md bg-slateBg/85 border border-slateLine text-[11px] font-mono text-slate-400">
+    INTERACTIVE 3D CHRONOLOGY
+  </div>
+</div>
+
+<script>
+  import * as THREE from 'three';
+
+  const container = document.getElementById('clockwork-stage');
+  const canvas = document.getElementById('clockwork-canvas') as HTMLCanvasElement | null;
+
+  if (container && canvas) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 0.6, 6.8);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+
+    scene.add(new THREE.AmbientLight(0xe2e8f0, 0.7));
+
+    const amberLight = new THREE.PointLight(0xf59e0b, 3.0, 20);
+    amberLight.position.set(3, 3, 4);
+    scene.add(amberLight);
+
+    const cyanLight = new THREE.PointLight(0x22d3ee, 2.5, 20);
+    cyanLight.position.set(-4, -2, 3);
+    scene.add(cyanLight);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // Central chronometer core
+    const coreGeo = new THREE.IcosahedronGeometry(0.75, 1);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      metalness: 0.75,
+      roughness: 0.2,
+      wireframe: true,
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    root.add(core);
+
+    // Outer & inner precision clockwork rings
+    const ringConfigs = [
+      { radius: 1.55, tube: 0.03, color: 0xf59e0b, tiltX: 0.4, tiltY: 0.2, speed: 0.5 },
+      { radius: 2.15, tube: 0.025, color: 0x22d3ee, tiltX: -0.65, tiltY: 0.45, speed: -0.35 },
+      { radius: 2.75, tube: 0.018, color: 0x64748b, tiltX: 0.85, tiltY: -0.3, speed: 0.2 },
+    ];
+
+    const rings: { mesh: THREE.Mesh; speed: number }[] = [];
+    for (const cfg of ringConfigs) {
+      const geo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 100);
+      const mat = new THREE.MeshStandardMaterial({ color: cfg.color, metalness: 0.7, roughness: 0.25 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.rotation.x = cfg.tiltX;
+      mesh.rotation.y = cfg.tiltY;
+      root.add(mesh);
+      rings.push({ mesh, speed: cfg.speed });
+    }
+
+    // Timeline event nodes orbiting the mid ring
+    const nodeGroup = new THREE.Group();
+    root.add(nodeGroup);
+    const nodeGeo = new THREE.SphereGeometry(0.11, 16, 16);
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2;
+      const mat = new THREE.MeshStandardMaterial({
+        color: i % 2 === 0 ? 0xf59e0b : 0x22d3ee,
+        emissive: i % 2 === 0 ? 0xf59e0b : 0x22d3ee,
+        emissiveIntensity: 0.45,
+      });
+      const node = new THREE.Mesh(nodeGeo, mat);
+      node.position.set(Math.cos(angle) * 2.15, Math.sin(angle) * 2.15 * 0.4, Math.sin(angle) * 1.1);
+      nodeGroup.add(node);
+    }
+
+    let mouseX = 0;
+    let mouseY = 0;
+    container.addEventListener('pointermove', (e) => {
+      const rect = container.getBoundingClientRect();
+      mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.7;
+      mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
+    });
+
+    const onResize = () => {
+      if (!container) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    };
+    window.addEventListener('resize', onResize);
+
+    const clock = new THREE.Clock();
+    const animate = () => {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      core.rotation.y = t * 0.55;
+      core.rotation.x = t * 0.3;
+      for (const r of rings) {
+        r.mesh.rotation.z = t * r.speed;
+      }
+      nodeGroup.rotation.y = t * 0.25;
+      root.rotation.y += (mouseX - root.rotation.y) * 0.05;
+      root.rotation.x += (mouseY - root.rotation.x) * 0.05;
+      renderer.render(scene, camera);
+    };
+    animate();
+  }
+</script>
